@@ -267,7 +267,6 @@ class AuthController extends Controller
             ], 422);
         }
 
-        // Check if user has a password (might not if using Google OAuth)
         if (!$user->password) {
             return response()->json([
                 'status' => 'error',

@@ -20,8 +20,7 @@ class MovieController extends Controller
             if ($status) {
                 $query->where('status', $status);
             } else {
-                // Default: tampilkan playing_now dan upcoming saja (exclude archived)
-                $query->whereIn('status', ['playing_now', 'upcoming']); // ✅ FIXED!
+                $query->whereIn('status', ['playing_now', 'upcoming']);
             }
 
             $movies = $query->orderBy('release_date', 'desc')->get();
@@ -43,7 +42,6 @@ class MovieController extends Controller
     public function show($id)
     {
         try {
-            // FIXED: Remove 'schedules.price' karena price sudah ada di schedules
             $movie = Movie::with(['schedules.studio'])->findOrFail($id);
 
             return response()->json([
@@ -84,7 +82,6 @@ class MovieController extends Controller
     public function comingSoon()
     {
         try {
-            // ✅ FIXED: 'upcoming' bukan 'coming_soon'
             $movies = Movie::where('status', 'upcoming')
                 ->orderBy('release_date')
                 ->get();

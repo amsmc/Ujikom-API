@@ -20,7 +20,7 @@ class InvoiceController extends Controller
             'bni_va' => 'BNI Virtual Account',
             'bri_va' => 'BRI Virtual Account',
             'permata_va' => 'Permata Virtual Account',
-            'echannel' => 'Mandiri Bill Payment',   
+            'echannel' => 'Mandiri Bill Payment',
             'bank_transfer' => 'Bank Transfer',
             'cstore' => 'Convenience Store',
             'akulaku' => 'Akulaku',
@@ -61,7 +61,7 @@ class InvoiceController extends Controller
                     'totalAmount' => (int) $invoice->total_amount,
                     'bookingDate' => $booking->created_at->format('Y-m-d H:i'),
                     'status' => $this->formatStatus($booking->status), // ✅ format status
-                    'paymentMethod' => $this->formatPaymentType($invoice->payment->payment_type), // ✅ format payment type
+                    'paymentMethod' => $this->formatPaymentType($invoice->payment->payment_type), 
                     'image' => $schedule->movie->poster_url ?? $schedule->movie->image_url,
                     'invoiceDate' => $invoice->invoice_date,
                     'paidAt' => $invoice->payment->paid_at ? $invoice->payment->paid_at->format('Y-m-d H:i') : null, // ✅ tambahkan paid_at

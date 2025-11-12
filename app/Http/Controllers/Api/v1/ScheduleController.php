@@ -12,44 +12,40 @@ use Illuminate\Support\Facades\DB;
 class ScheduleController extends Controller
 {
    public function getByMovie($movieId, Request $request)
-{
-    try {
-        $date = $request->query('date');
+    {
+        try {
+            $date = $request->query('date');
 
-        $query = Schedule::with(['studio', 'movie'])
-            ->where('movie_id', $movieId);
+            $query = Schedule::with(['studio', 'movie'])
+                ->where('movie_id', $movieId);
 
-        if ($date) {
-            // Jika ada filter tanggal spesifik, tetap tampilkan semua jadwal di tanggal tersebut
-            // tapi beri flag untuk yang sudah expired
-            $query->whereDate('date', $date);
-        } else {
-            // Default: hanya tampilkan jadwal yang masih available
-            $query->available();
+            if ($date) {
+                $query->whereDate('date', $date);
+            } else {
+                $query->available();
+            }
+
+            $schedules = $query->orderBy('date')
+                ->orderBy('showtime')
+                ->get();
+
+            $schedules->each(function($schedule) {
+                $schedule->is_available = $schedule->isAvailable();
+            });
+
+            return response()->json([
+                'status' => 'success',
+                'data' => $schedules
+            ]);
+
+        } catch (\Exception $e) {
+            Log::error('Failed to fetch schedules:', ['error' => $e->getMessage()]);
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Failed to fetch schedules: ' . $e->getMessage()
+            ], 500);
         }
-
-        $schedules = $query->orderBy('date')
-            ->orderBy('showtime')
-            ->get();
-
-        // Tambahkan flag is_available untuk setiap schedule
-        $schedules->each(function($schedule) {
-            $schedule->is_available = $schedule->isAvailable();
-        });
-
-        return response()->json([
-            'status' => 'success',
-            'data' => $schedules
-        ]);
-
-    } catch (\Exception $e) {
-        Log::error('Failed to fetch schedules:', ['error' => $e->getMessage()]);
-        return response()->json([
-            'status' => 'error',
-            'message' => 'Failed to fetch schedules: ' . $e->getMessage()
-        ], 500);
     }
-}
 
     public function show($id)
     {

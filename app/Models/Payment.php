@@ -9,19 +9,19 @@ class Payment extends Model
     protected $fillable = [
         'booking_id',
         'order_id',
-        'transaction_id', // ✅ tambahkan
+        'transaction_id',
         'gross_amount',
         'status',
         'snap_token',
-        'payment_type', // ✅ tambahkan
-        'paid_at', // ✅ tambahkan
-        'midtrans_response' // ✅ tambahkan
+        'payment_type',
+        'paid_at',
+      'midtrans_response'
     ];
 
     protected $casts = [
         'gross_amount' => 'decimal:2',
-        'paid_at' => 'datetime', // ✅ tambahkan
-        'midtrans_response' => 'array' // ✅ optional, untuk auto parse JSON
+        'paid_at' => 'datetime',
+        'midtrans_response' => 'array',
     ];
 
     public function booking()

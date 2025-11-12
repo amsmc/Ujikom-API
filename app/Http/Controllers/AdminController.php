@@ -155,7 +155,6 @@ class AdminController extends Controller
         try {
             $schedule = Schedule::findOrFail($id);
 
-            // Check if schedule has bookings
             if ($schedule->bookings()->exists()) {
                 return response()->json([
                     'status' => 'error',

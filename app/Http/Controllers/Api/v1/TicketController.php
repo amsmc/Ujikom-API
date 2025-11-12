@@ -32,7 +32,7 @@ class TicketController extends Controller
             $tickets = $query->orderBy('created_at', 'desc')->get();
 
             $transformedTickets = $tickets->map(function($ticket) {
-                // ✅ Add null checks
+
                 $booking = $ticket->booking;
                 if (!$booking) {
                     Log::warning('Ticket has no booking:', ['ticket_id' => $ticket->id]);
@@ -55,11 +55,11 @@ class TicketController extends Controller
                     'id' => $ticket->ticket_number,
                     'movieTitle' => $movie->title ?? 'Unknown Movie',
                     'theater' => 'GGCinema',
-                    'screen' => $schedule->studio->name ?? 'Studio', // ✅ Add null coalescing
+                    'screen' => $schedule->studio->name ?? 'Studio',
                     'showtime' => $schedule->date . ' ' . $schedule->showtime,
                     'seats' => $booking->bookingSeats->map(function($bs) {
                         return $bs->seat ? $bs->seat->row_label . $bs->seat->seat_number : 'N/A';
-                    })->filter()->toArray(), // ✅ Filter out null values
+                    })->filter()->toArray(),
                     'bookingId' => 'BK-' . str_pad($booking->id, 6, '0', STR_PAD_LEFT),
                     'qrCode' => $ticket->qr_code ?? '',
                     'image' => $movie->poster ?? $movie->image_url ?? null,
@@ -73,7 +73,7 @@ class TicketController extends Controller
 
             return response()->json([
                 'status' => 'success',
-                'data' => $transformedTickets->values() // ✅ Reset array keys
+                'data' => $transformedTickets->values()
             ]);
         } catch (\Exception $e) {
             Log::error('Failed to fetch tickets:', [
@@ -105,8 +105,6 @@ class TicketController extends Controller
                 $q->where('user_id', $user->id);
             })
             ->firstOrFail();
-
-            // ✅ Add null checks
             $booking = $ticket->booking;
             $schedule = $booking->schedule ?? null;
             $movie = $schedule->movie ?? null;

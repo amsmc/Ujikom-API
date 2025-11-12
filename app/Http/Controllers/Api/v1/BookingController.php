@@ -332,7 +332,6 @@ class BookingController extends Controller
 
             $booking->update(['status' => 'cancelled']);
 
-            // ✅ Cancel ticket juga
             if ($booking->ticket) {
                 $booking->ticket->update(['status' => 'cancelled']);
             }

@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->text('description')->nullable();
-            $table->integer('duration'); // kanjut kuda
+            $table->integer('duration');
             $table->string('genre')->nullable();
             $table->enum('age_rating', ['G', 'PG', 'PG-13', 'R', 'NC-17'])->nullable();
             $table->date('release_date')->nullable();

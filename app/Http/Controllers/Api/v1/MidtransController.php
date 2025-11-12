@@ -100,7 +100,6 @@ class MidtransController extends Controller
         }
     }
 
-    // Tambahkan method untuk manual check status
     public function checkStatus($orderId)
     {
         try {
